@@ -170,5 +170,5 @@ All generated content was reviewed, tested, and fully understood by both learner
 
 | Login | Contributions |
 |---|---|
-| `vgaury` | `Simple algorithm (O(n2)) \n Complex algorithm (O(n log n))`  |
-| `<login2>` | |
+| `vgaury` | Simple algorithm (O(n2)), Complex algorithm (O(n log n))  |
+| `l'autre` | |
