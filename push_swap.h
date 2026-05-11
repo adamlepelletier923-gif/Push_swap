@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/07 08:40:03 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/11 10:36:53 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,26 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdlib.h>
 
 typedef struct s_stack
 {
 	int		value;
+	int		index;
 	struct s_stack	*next;
 }	t_stack;
 
 /* simple_algo */
 
 void	sort_simple(t_stack **a, t_stack **b);
+
+void	to_top(t_stack **a, int min_pos, int size);
+void	sort_two(t_stack **a);
+void	sort_three(t_stack **a);
+
+/* complexe_algo */
+
+void    sort_complex(t_stack **a, t_stack **b);
 
 /* swap.c */
 

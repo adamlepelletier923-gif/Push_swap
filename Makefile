@@ -1,41 +1,25 @@
-NAME		=	push_swap
+NAME = push_swap
 
-CC		=	cc
-CFLAGS		=	-Wall -Wextra -Werror
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = 
 
-# ─── Sources ────────────────────────────────────────────────────────────────
-# À compléter avec tes fichiers source
-SRCS		=	
+OBJS = $(SRCS:.c=.o)
 
-OBJS		=	$(SRCS:.c=.o)
+all: $(NAME)
 
-# ─── Libft ──────────────────────────────────────────────────────────────────
-LIBFT_DIR	=	libft
-LIBFT		=	$(LIBFT_DIR)/libft.a
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS)  -o $(NAME)
 
-# ─── Includes ───────────────────────────────────────────────────────────────
-INCLUDES	=	-I. -I$(LIBFT_DIR)
-
-# ─── Rules ──────────────────────────────────────────────────────────────────
-all:		$(NAME)
-
-$(NAME):	$(LIBFT) $(OBJS)
-		$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -o $(NAME)
-
-$(LIBFT):
-		$(MAKE) -C $(LIBFT_DIR)
-
-%.o:		%.c
-		$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+%.o: %.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
-		$(MAKE) -C $(LIBFT_DIR) clean
-		rm -f $(OBJS)
+	rm -f $(OBJS)
 
-fclean:		clean
-		$(MAKE) -C $(LIBFT_DIR) fclean
-		rm -f $(NAME)
+fclean:	clean
+	rm -f $(NAME)
 
-re:		fclean all
+re:	fclean all
 
 .PHONY:		all clean fclean re

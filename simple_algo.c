@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 08:16:22 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/07 11:25:43 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/07 17:45:57 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static int	find_min_pos(t_stack *a)
 	return (min_pos);
 }
 
-static void	to_top(t_stack **a, int min_pos, int size)
+void	to_top(t_stack **a, int min_pos, int size)
 {
 	if (min_pos <= size / 2)
 	{
@@ -51,13 +51,13 @@ static void	to_top(t_stack **a, int min_pos, int size)
 	}
 }
 
-static void	sort_two(t_stack **a)
+void	sort_two(t_stack **a)
 {
 	if ((*a)->value > (*a)->next->value)
 		sa(a, 1);
 }
 
-static void	sort_three(t_stack **a)
+void	sort_three(t_stack **a)
 {
 	int	top;
 	int	mid;
@@ -96,13 +96,14 @@ void	sort_simple(t_stack **a, t_stack **b)
 			return sort_two(a);
 		if (size == 3)
 			return sort_three(a);
-		while ((*a)->next)
+		while (size > 3)
 		{
 			min_pos = find_min_pos(*a);
 			to_top(a, min_pos, size);
 			pb(a, b);
 			size--;
 		}
+		sort_three(a);
 		while (*b)
 			pa(a, b);
 	}

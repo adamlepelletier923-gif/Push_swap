@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 07:00:24 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/07 11:05:15 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/11 10:45:21 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ int	stack_size(t_stack *s)
 	int	i;
 
 	i = 0;
+	if (!s)
+		return (0);
 	while (s)
 	{
 		i++;
@@ -40,6 +42,7 @@ void	push_front(t_stack **s, int val)
 	if (node)
 	{
 		node->value = val;
+		node->index = 0;
 		node->next = *s;
 		*s = node;
 	}
@@ -47,13 +50,10 @@ void	push_front(t_stack **s, int val)
 
 void	free_stack(t_stack **s)
 {
-	t_stack	*tmp;
-
-	while (*s)
+	if (s && *s)
 	{
-		tmp = (*s)->next;
+		free_stack(&((*s)->next));
 		free(*s);
-		*s = tmp;
 	}
 }
 
@@ -77,4 +77,3 @@ int	ft_atoi(const char *nptr)
 	}
 	return (res * sign);
 }
-
