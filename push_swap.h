@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/11 10:32:36 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/11 16:41:38 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,8 @@ typedef struct s_stack
 /* simple_algo */
 
 void	sort_simple(t_stack **a, t_stack **b);
-
+/* medium algo */
+void	medium_sort(t_stack **a, t_stack **b);
 /* swap.c */
 
 void	sa(t_stack **a, int print);
