@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/07 08:40:03 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/11 10:32:36 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,13 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdlib.h>
+# include <stddef.h>
 
 typedef struct s_stack
 {
 	int		value;
+	int		index;
 	struct s_stack	*next;
 }	t_stack;
 
