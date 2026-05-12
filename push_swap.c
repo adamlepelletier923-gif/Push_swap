@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:53:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 07:28:54 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/11 16:40:02 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,7 @@ int	main(int argc, char **argv)
 		push_front(&a, ft_atoi(argv[i]));
 		i++;
 	}
-	//sort_simple(&a, &b);
-	//sort_medium(&a, &b);
-	sort_complex(&a, &b);
+	medium_sort(&a, &b);
 	i = 1;
 	while (a)
 	{

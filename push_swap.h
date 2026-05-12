@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/11 11:41:24 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 07:35:07 by vgaury           ###   ########.fr       */
+/*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
+/*   Updated: 2026/05/11 16:41:38 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ void	sort_complex(t_stack **a, t_stack **b);
 void	pa(t_stack **a, t_stack **b);
 void	pb(t_stack **a, t_stack **b);
 
+/* medium algo */
+void	medium_sort(t_stack **a, t_stack **b);
 /* swap.c */
 
 void	sa(t_stack **a, int print);

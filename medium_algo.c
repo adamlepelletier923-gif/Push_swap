@@ -1,24 +1,53 @@
-#include "push_swap.h"
-/*
-typedef struct s_stack
+﻿#include "push_swap.h"
+// la fonction inside vérifie si un index est compris entre un start et un end
+int	inside(int index, int start, int end)
 {
-	int value;
-	int index;
-	struct s_stack *next;
-} t_stack;*/
-//la normalisation de chaque index
-void normalisation(t_stack *a)
+	return (index >= start && index <= end);
+}
+// la fonction biggest_index trouve le plus grand index dans la stack b
+int	biggest_index(t_stack* b)
 {
-	int compteur = 0;
-	t_stack *tmp;
-	t_stack *compare;
-	tmp = a;
-	while (tmp != NULL)
+	int	max;
+
+	max = b->index;
+	while (b)
 	{
+		if (b->index > max)
+			max = b->index;
+		b = b->next;
+	}
+	return (max);
+}
+// la fonction position_in_stack trouve la position d'un index dans la stack a
+int	position_in_stack(t_stack* a, int index)
+{
+	int	position;
+
+	position = 0;
+	while (a)
+	{
+		if (a->index == index)
+			return (position);
+		a = a->next;
+		position++;
+	}
+	return (-1);
+}
+// la fonction normalisation attribue à chaque élément de la stack a un index correspondant à sa position dans l'ordre trié
+void	normalisation(t_stack* a)
+{
+	t_stack* tmp;
+	t_stack* compare;
+	int		compteur;
+
+	tmp = a;
+	while (tmp)
+	{
+		compteur = 0;
 		compare = a;
-		while (compare != NULL)
+		while (compare)
 		{
-			if( compare->value < tmp->value)
+			if (compare->value < tmp->value)
 				compteur++;
 			compare = compare->next;
 		}
@@ -26,128 +55,86 @@ void normalisation(t_stack *a)
 		tmp = tmp->next;
 	}
 }
-// trouver le plus index 
-int biggest_index(t_stack *b)
+// la fonction calcul détermine le nombre de chunks et la taille de chaque chunk en fonction de la taille de la stack a
+void	calcul(int size, int* chunk_count, int* chunk_size)
 {
-	t_stack *tmp;
-	int max;
-
-	tmp = b;
-	max = tmp->index;
-	while(tmp)
-	{
-		if(tmp->index > max)
-			max = tmp->index;
-		tmp = tmp->next;
-	}
-	return (max);
+	if (size <= 100)
+		*chunk_count = 5;
+	else
+		*chunk_count = 11;
+	*chunk_size = size / *chunk_count;
+	if (*chunk_size <= 0)
+		*chunk_size = 1;
 }
-// decide combien de chunks utiliser
-int racinechunks(size_t taille)
+// la fonction choice décide si on doit faire des rotations vers le haut ou vers le bas pour amener un index spécifique en haut de la stack a
+void	choice(int position, int size, t_stack** a, int index)
 {
-	int i = 1;
-
-	if(taille<2)
-		return(1);
-	while ( i * i < taille )
+	if (position <= size / 2)
 	{
-		i++;
-	}
-	return (i);
-}
-//savoir si un element actuel appartient au chunk actuel
-int inside(int i, int start, int end)
-{
-	if ( i >= start && i <= end )
-		return 1;
-	return (0);
-}
-// savoir ou se trouve un element dans la pile
-int position_in_stack(t_stack **a, int index)
-{
-	t_stack *tmp;
-	int position;
-
-	tmp = *a;
-	position = 0;
-	while(tmp)
-	{
-		if( tmp->index == index )
-			return position;
-		tmp = tmp->next;
-		position ++;
-	}
-		return -1;
-}
-// fait la rotation
-void choice (int position_in_stack, int size, t_stack **a,int index)
-{
-	if ( *a == NULL )
-		return;
-	if(position_in_stack <= size / 2)
-	{
-		while((*a)->index != index)
-			ra(a,1);
+		while ((*a)->index != index)
+			ra(a, 1);
 	}
 	else
 	{
-		while((*a)->index != index)
-			rra(a,1);
+		while ((*a)->index != index)
+			rra(a, 1);
 	}
 }
-//le met au sommet
-void on_top(int size, t_stack **a, int index)
+// la fonction on_top utilise position_in_stack pour trouver la position d'un index dans la stack a et ensuite utilise choice pour amener cet index en haut de la stack a
+void	on_top(int size, t_stack** a, int index)
 {
-	int pos;
-	pos = position_in_stack(a,index);
+	int	pos;
+
+	pos = position_in_stack(*a, index);
 	if (pos == -1)
 		return;
-	choice(pos,size,a,index);
+	choice(pos, size, a, index);
 }
-//calcul le nbr de chunk et de place a l'interieur
-void calcul(int sizestack, int *chunksize, int *chunkcount)
+//	la fonction pushb pousse les éléments de la stack a vers la stack b en fonction de leur index, en utilisant des chunks pour déterminer quels éléments pousser
+void	pushb(t_stack** a, t_stack** b, int start, int end)
 {
-	*chunkcount = racinechunks(sizestack);
-	*chunksize = sizestack / *chunkcount;
-}
-//sert a push un chunk dans b
-void pushb(t_stack **a, t_stack **b, int start, int end)
-{
-	t_stack *tmp;
-	tmp = *a;
-	while(tmp)
+	int	count;
+	int	middle;
+
+	count = end - start + 1;
+	middle = (start + end) / 2;
+	while (*a && count > 0)
 	{
-		if(inside(tmp->index,start,end))
+		if ((*a)->index >= start && (*a)->index <= end)
 		{
-			on_top(stack_size(*a),a,tmp->index);
-			pb(a,b);
-			tmp = *a;
+			pb(a, b);
+			if (*b && (*b)->index < middle)
+				rb(b, 1);
+			count--;
 		}
-		else	
-			tmp = tmp->next;
+		else
+			ra(a, 1);
 	}
 }
-// push le plus grand index vers a 
-void	pusha(t_stack **a, t_stack **b)
+// la fonction pusha pousse les éléments de la stack b vers la stack a en amenant d'abord le plus grand élément de b en haut de b, puis en le poussant vers a
+void	pusha(t_stack** a, t_stack** b)
 {
-	int max;
+	int	max;
+	int	size;
 
 	while (*b)
 	{
+		size = stack_size(*b);
 		max = biggest_index(*b);
-		on_top(stack_size(*b),b,max);
-		pa(a,b);
+		on_top(size, b, max);
+		pa(a, b);
 	}
 }
-// fct principal 
-void	sort_medium(t_stack **a, t_stack **b)
+
+// la fonction medium_sort est la fonction principale qui utilise toutes les fonctions précédentes pour trier la stack a en utilisant la stack b comme support
+void	medium_sort(t_stack** a, t_stack** b)
 {
-	int chunk_count;
-	int chunk_size;
-	int start;
-	int end;
-	int i;
-	int size;
+	int	chunk_count;
+	int	chunk_size;
+	int	start;
+	int	end;
+	int	i;
+	int	size;
 
 	size = stack_size(*a);
 	normalisation(*a);
@@ -155,9 +142,11 @@ void	sort_medium(t_stack **a, t_stack **b)
 	start = 0;
 	end = chunk_size - 1;
 	i = 0;
-	while( i < chunk_count )
+	while (i < chunk_count)
 	{
-		pushb(a,b,start,end);
+		if (i == chunk_count - 1)
+			end = size - 1;
+		pushb(a, b, start, end);
 		start += chunk_size;
 		end += chunk_size;
 		i++;
