@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 07:00:24 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/11 10:45:21 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/11 15:10:39 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,11 @@
 
 int	stack_size(t_stack *s)
 {
-	int	i;
-
-	i = 0;
+	int (i) = 0;
 	if (!s)
 		return (0);
-	while (s)
-	{
-		i++;
+	while (s && ++i)
 		s = s->next;
-	}
 	return (i);
 }
 

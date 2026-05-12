@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 08:16:22 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/07 17:45:57 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/11 15:16:01 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 static int	find_min_pos(t_stack *a)
 {
-	int	pos;
-	int	min_pos;
-	int	min_val;
-	t_stack *tmp;
+	int		pos;
+	int		min_pos;
+	int		min_val;
+	t_stack	*tmp;
 
 	pos = 1;
 	min_pos = 0;
@@ -36,7 +36,7 @@ static int	find_min_pos(t_stack *a)
 	return (min_pos);
 }
 
-void	to_top(t_stack **a, int min_pos, int size)
+static void	to_top(t_stack **a, int min_pos, int size)
 {
 	if (min_pos <= size / 2)
 	{
@@ -62,7 +62,7 @@ void	sort_three(t_stack **a)
 	int	top;
 	int	mid;
 	int	bot;
- 
+
 	top = (*a)->value;
 	mid = (*a)->next->value;
 	bot = (*a)->next->next->value;
@@ -70,7 +70,7 @@ void	sort_three(t_stack **a)
 		sa(a, 1);
 	else if (top > mid && mid > bot)
 	{
-		sa(a, 1); 
+		sa(a, 1);
 		rra(a, 1);
 	}
 	else if (mid < bot && top > bot)
@@ -88,14 +88,14 @@ void	sort_simple(t_stack **a, t_stack **b)
 {
 	int	size;
 	int	min_pos;
- 
+
 	size = stack_size(*a);
 	if (size > 1 && !is_sorted(*a))
 	{
 		if (size == 2)
-			return sort_two(a);
+			return (sort_two(a));
 		if (size == 3)
-			return sort_three(a);
+			return (sort_three(a));
 		while (size > 3)
 		{
 			min_pos = find_min_pos(*a);

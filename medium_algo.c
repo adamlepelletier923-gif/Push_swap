@@ -140,7 +140,7 @@ void	pusha(t_stack **a, t_stack **b)
 	}
 }
 // fct principal 
-void	medium_sort(t_stack **a, t_stack **b)
+void	sort_medium(t_stack **a, t_stack **b)
 {
 	int chunk_count;
 	int chunk_size;

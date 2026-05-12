@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:53:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/11 10:21:16 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/12 07:28:54 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 int	main(int argc, char **argv)
 {
 	int (i) = 1;
-	t_stack	*(a) = NULL;
+	t_stack *(a) = NULL;
 	t_stack *(b) = NULL;
 	if (argc == 1)
 		return (0);
@@ -26,6 +26,7 @@ int	main(int argc, char **argv)
 		i++;
 	}
 	//sort_simple(&a, &b);
+	//sort_medium(&a, &b);
 	sort_complex(&a, &b);
 	i = 1;
 	while (a)
