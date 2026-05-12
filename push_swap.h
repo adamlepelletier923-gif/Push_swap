@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 07:48:29 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/12 10:48:48 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,22 @@ typedef struct s_args
 	t_strategy	*strategy;
 	int			bench;
 }	t_args;
+
+typedef struct s_stats
+{
+        int     ra_count;
+        int     rb_count;
+        int     rra_count;
+        int     rrb_count;
+        int     pa_count;
+        int     pb_count;
+        int sa_count;
+        int sb_count;
+        int ss_count;
+        int rr_count;
+        int rrr_count;
+        int total;
+}       t_stats;
 
 /* simple_algo.c */
 
