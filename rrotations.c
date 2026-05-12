@@ -6,13 +6,13 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:27:39 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/07 07:23:39 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/12 15:33:48 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rra(t_stack **a, int print)
+void	rra(t_stack **a, int print, t_stats *stats)
 {
 	t_stack	*last;
 	t_stack	*prev;
@@ -31,10 +31,12 @@ void	rra(t_stack **a, int print)
 		*a = last;
 		if (print)
 			write(1, "rra\n", 4);
+		stats->rra_count++;
+                stats->total++;
 	}
 }
 
-void	rrb(t_stack **b, int print)
+void	rrb(t_stack **b, int print, t_stats *stats)
 {
 	t_stack	*last;
 	t_stack	*prev;
@@ -53,12 +55,16 @@ void	rrb(t_stack **b, int print)
 		*b = last;
 		if (print)
 			write(1, "rrb\n", 4);
+		stats->rrb_count++;
+                stats->total++;
 	}
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	rrr(t_stack **a, t_stack **b, t_stats *stats)
 {
-	rra(a, 0);
-	rrb(b, 0);
+	rra(a, 0, stats);
+	rrb(b, 0, stats);
 	write(1, "rrr\n", 4);
+	stats->rrr_count++;
+        stats->total++;
 }

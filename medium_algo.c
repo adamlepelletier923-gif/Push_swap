@@ -67,31 +67,31 @@ void	calcul(int size, int* chunk_count, int* chunk_size)
 		*chunk_size = 1;
 }
 // la fonction choice décide si on doit faire des rotations vers le haut ou vers le bas pour amener un index spécifique en haut de la stack a
-void	choice(int position, int size, t_stack** a, int index)
+void	choice(int position, int size, t_stack** a, int index, t_stats *stats)
 {
 	if (position <= size / 2)
 	{
 		while ((*a)->index != index)
-			ra(a, 1);
+			ra(a, 1, stats);
 	}
 	else
 	{
 		while ((*a)->index != index)
-			rra(a, 1);
+			rra(a, 1, stats);
 	}
 }
 // la fonction on_top utilise position_in_stack pour trouver la position d'un index dans la stack a et ensuite utilise choice pour amener cet index en haut de la stack a
-void	on_top(int size, t_stack** a, int index)
+void	on_top(int size, t_stack** a, int index, t_stats *stats)
 {
 	int	pos;
 
 	pos = position_in_stack(*a, index);
 	if (pos == -1)
 		return;
-	choice(pos, size, a, index);
+	choice(pos, size, a, index, stats);
 }
 //	la fonction pushb pousse les éléments de la stack a vers la stack b en fonction de leur index, en utilisant des chunks pour déterminer quels éléments pousser
-void	pushb(t_stack** a, t_stack** b, int start, int end)
+void	pushb(t_stack** a, t_stack** b, int start, int end, t_stats *stats)
 {
 	int	count;
 	int	middle;
@@ -102,17 +102,17 @@ void	pushb(t_stack** a, t_stack** b, int start, int end)
 	{
 		if ((*a)->index >= start && (*a)->index <= end)
 		{
-			pb(a, b);
+			pb(a, b, stats);
 			if (*b && (*b)->index < middle)
-				rb(b, 1);
+				rb(b, 1, stats);
 			count--;
 		}
 		else
-			ra(a, 1);
+			ra(a, 1, stats);
 	}
 }
 // la fonction pusha pousse les éléments de la stack b vers la stack a en amenant d'abord le plus grand élément de b en haut de b, puis en le poussant vers a
-void	pusha(t_stack** a, t_stack** b)
+void	pusha(t_stack** a, t_stack** b, t_stats *stats)
 {
 	int	max;
 	int	size;
@@ -121,13 +121,13 @@ void	pusha(t_stack** a, t_stack** b)
 	{
 		size = stack_size(*b);
 		max = biggest_index(*b);
-		on_top(size, b, max);
-		pa(a, b);
+		on_top(size, b, max, stats);
+		pa(a, b, stats);
 	}
 }
 
 // la fonction medium_sort est la fonction principale qui utilise toutes les fonctions précédentes pour trier la stack a en utilisant la stack b comme support
-void	medium_sort(t_stack** a, t_stack** b)
+void	sort_medium(t_stack **a, t_stack **b, t_stats *stats)
 {
 	int (chunk_count);
 	int (chunk_size);
@@ -145,10 +145,10 @@ void	medium_sort(t_stack** a, t_stack** b)
 	{
 		if (i == chunk_count - 1)
 			end = size - 1;
-		pushb(a, b, start, end);
+		pushb(a, b, start, end, stats);
 		start += chunk_size;
 		end += chunk_size;
 		i++;
 	}
-	pusha(a, b);
+	pusha(a, b, stats);
 }
