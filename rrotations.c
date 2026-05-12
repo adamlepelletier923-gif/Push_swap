@@ -32,7 +32,7 @@ void	rra(t_stack **a, int print, t_stats *stats)
 		if (print)
 			write(1, "rra\n", 4);
 		stats->rra_count++;
-                stats->total++;
+		stats->total++;
 	}
 }
 
@@ -56,7 +56,7 @@ void	rrb(t_stack **b, int print, t_stats *stats)
 		if (print)
 			write(1, "rrb\n", 4);
 		stats->rrb_count++;
-                stats->total++;
+		stats->total++;
 	}
 }
 
@@ -66,5 +66,5 @@ void	rrr(t_stack **a, t_stack **b, t_stats *stats)
 	rrb(b, 0, stats);
 	write(1, "rrr\n", 4);
 	stats->rrr_count++;
-        stats->total++;
+	stats->total++;
 }

@@ -28,8 +28,8 @@ void	ra(t_stack **a, int print, t_stats *stats)
 		last->next = tmp;
 		if (print)
 			write(1, "ra\n", 3);
-	       	stats->ra_count++;
-                stats->total++;
+		stats->ra_count++;
+		stats->total++;
 	}
 }
 
@@ -50,7 +50,7 @@ void	rb(t_stack **b, int print, t_stats *stats)
 		if (print)
 			write(1, "rb\n", 3);
 		stats->rb_count++;
-                stats->total++;
+		stats->total++;
 	}
 }
 

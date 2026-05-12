@@ -1,11 +1,12 @@
 ﻿#include "push_swap.h"
+
 // la fonction inside vérifie si un index est compris entre un start et un end
 int	inside(int index, int start, int end)
 {
 	return (index >= start && index <= end);
 }
 // la fonction biggest_index trouve le plus grand index dans la stack b
-int	biggest_index(t_stack* b)
+int	biggest_index(t_stack *b)
 {
 	int	max;
 
@@ -19,7 +20,7 @@ int	biggest_index(t_stack* b)
 	return (max);
 }
 // la fonction position_in_stack trouve la position d'un index dans la stack a
-int	position_in_stack(t_stack* a, int index)
+int	position_in_stack(t_stack *a, int index)
 {
 	int	position;
 
@@ -34,10 +35,10 @@ int	position_in_stack(t_stack* a, int index)
 	return (-1);
 }
 // la fonction normalisation attribue à chaque élément de la stack a un index correspondant à sa position dans l'ordre trié
-void	normalisation(t_stack* a)
+void	normalisation(t_stack *a)
 {
-	t_stack* tmp;
-	t_stack* compare;
+	t_stack	*tmp;
+	t_stack	*compare;
 	int		compteur;
 
 	tmp = a;
@@ -56,7 +57,7 @@ void	normalisation(t_stack* a)
 	}
 }
 // la fonction calcul détermine le nombre de chunks et la taille de chaque chunk en fonction de la taille de la stack a
-void	calcul(int size, int* chunk_count, int* chunk_size)
+void	calcul(int size, int *chunk_count, int *chunk_size)
 {
 	if (size <= 100)
 		*chunk_count = 5;
@@ -67,7 +68,7 @@ void	calcul(int size, int* chunk_count, int* chunk_size)
 		*chunk_size = 1;
 }
 // la fonction choice décide si on doit faire des rotations vers le haut ou vers le bas pour amener un index spécifique en haut de la stack a
-void	choice(int position, int size, t_stack** a, int index, t_stats *stats)
+void	choice(int position, int size, t_stack **a, int index, t_stats *stats)
 {
 	if (position <= size / 2)
 	{
@@ -81,17 +82,18 @@ void	choice(int position, int size, t_stack** a, int index, t_stats *stats)
 	}
 }
 // la fonction on_top utilise position_in_stack pour trouver la position d'un index dans la stack a et ensuite utilise choice pour amener cet index en haut de la stack a
-void	on_top(int size, t_stack** a, int index, t_stats *stats)
+void	on_top(int size, t_stack **a, int index, t_stats *stats)
 {
 	int	pos;
 
 	pos = position_in_stack(*a, index);
 	if (pos == -1)
-		return;
+		return ;
 	choice(pos, size, a, index, stats);
 }
-//	la fonction pushb pousse les éléments de la stack a vers la stack b en fonction de leur index, en utilisant des chunks pour déterminer quels éléments pousser
-void	pushb(t_stack** a, t_stack** b, int start, int end, t_stats *stats)
+//	la fonction pushb pousse les éléments de la stack a vers la stack b en fonction de leur index,
+		en utilisant des chunks pour déterminer quels éléments pousser
+void	pushb(t_stack **a, t_stack **b, int start, int end, t_stats *stats)
 {
 	int	count;
 	int	middle;
@@ -111,8 +113,9 @@ void	pushb(t_stack** a, t_stack** b, int start, int end, t_stats *stats)
 			ra(a, 1, stats);
 	}
 }
-// la fonction pusha pousse les éléments de la stack b vers la stack a en amenant d'abord le plus grand élément de b en haut de b, puis en le poussant vers a
-void	pusha(t_stack** a, t_stack** b, t_stats *stats)
+// la fonction pusha pousse les éléments de la stack b vers la stack a en amenant d'abord le plus grand élément de b en haut de b,
+	puis en le poussant vers a
+void	pusha(t_stack **a, t_stack **b, t_stats *stats)
 {
 	int	max;
 	int	size;

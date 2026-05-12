@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:53:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 15:32:19 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/12 16:45:12 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,14 +114,14 @@ void    build_stack(int argc, char** argv, t_stack** a)
 }
 // choisit l'algorithme à utiliser
 void    choose_algo(t_stack** a, t_stack** b,
-        char* choice, double disorder,
+        t_args *args, double disorder,
         t_stats* stats)
 {
-        if (strcmp(choice, "simple") == 0)
+        if (args->strategy == SIMPLE)
                 sort_simple(a, b, stats);
-        else if (strcmp(choice, "medium") == 0)
+        else if (args->strategy == MEDIUM)
                 sort_medium(a, b, stats);
-        else if (strcmp(choice, "complex") == 0)
+        else if (args->strategy == COMPLEX)
                 sort_complex(a, b, stats);
         else
         {
@@ -136,18 +136,18 @@ void    choose_algo(t_stack** a, t_stack** b,
 
 // affiche les statistiques du benchmark sur stderr
 void    print_bench(double disorder,
-        char* choice, t_stats stats)
+        t_args *args, t_stats stats)
 {
         fprintf(stderr,
                 "[bench] disorder: %.2f%%\n",
                 disorder * 100);
-        if (strcmp(choice, "simple") == 0)
+        if (args->strategy == SIMPLE)
                 fprintf(stderr,
                         "[bench] strategy: Simple / O(n²)\n");
-        else if (strcmp(choice, "medium") == 0)
+        else if (args->strategy == MEDIUM)
                 fprintf(stderr,
                         "[bench] strategy: Medium / O(n√n)\n");
-        else if (strcmp(choice, "complex") == 0)
+        else if (args->strategy == COMPLEX)
                 fprintf(stderr,
                         "[bench] strategy: Complex / O(n log n)\n");
         else
@@ -180,23 +180,22 @@ int     main(int argc, char** argv)
         t_stack* b;
         t_stats stats;
         double  disorder;
-        char* choice;
-        int             bench;
+	t_args *(args) = malloc(sizeof(t_args));
 
         a = NULL;
         b = NULL;
-        bench = 0;
-        choice = "adaptive";
         init_stats(&stats);
         if (argc == 1)
                 return (0);
-        parse_flags(argc, argv, &bench, &choice);
+	set_args_count(argc, argv, args);
+	if (fill_nums(argc, argv, args))
+		return (1);
         build_stack(argc, argv, &a);
         disorder = disorder_metric(a);
         if (!is_sorted(a))
-                choose_algo(&a, &b, choice, disorder, &stats);
-        if (bench)
-                print_bench(disorder, choice, stats);
+                choose_algo(&a, &b, args, disorder, &stats);
+        if (args->bench)
+                print_bench(disorder, args, stats);
         free_stack(&a);
         free_stack(&b);
         return (0);

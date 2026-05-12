@@ -67,21 +67,21 @@ void	sort_three(t_stack **a, t_stats *stats)
 	mid = (*a)->next->value;
 	bot = (*a)->next->next->value;
 	if (top > mid && top < bot)
-		sa(a, 1,stats);
+		sa(a, 1, stats);
 	else if (top > mid && mid > bot)
 	{
-		sa(a, 1,stats);
-		rra(a, 1,stats);
+		sa(a, 1, stats);
+		rra(a, 1, stats);
 	}
 	else if (mid < bot && top > bot)
-		ra(a, 1,stats);
+		ra(a, 1, stats);
 	else if (mid > bot && top < bot)
 	{
-		sa(a, 1,stats);
-		ra(a, 1,stats);
+		sa(a, 1, stats);
+		ra(a, 1, stats);
 	}
 	else if (top < mid && top > bot)
-		rra(a, 1,stats);
+		rra(a, 1, stats);
 }
 
 void	sort_simple(t_stack **a, t_stack **b, t_stats *stats)

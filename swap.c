@@ -27,7 +27,7 @@ void	sa(t_stack **a, int print, t_stats *stats)
 		if (print)
 			write(1, "sa\n", 3);
 		stats->sa_count++;
-                stats->total++;
+		stats->total++;
 	}
 }
 
@@ -46,7 +46,7 @@ void	sb(t_stack **b, int print, t_stats *stats)
 		if (print)
 			write(1, "sb\n", 3);
 		stats->sb_count++;
-                stats->total++;
+		stats->total++;
 	}
 }
 
@@ -56,6 +56,5 @@ void	ss(t_stack **a, t_stack **b, t_stats *stats)
 	sb(b, 0, stats);
 	write(1, "ss\n", 3);
 	stats->ss_count++;
-        stats->total++;
-
+	stats->total++;
 }

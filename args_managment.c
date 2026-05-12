@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 08:51:05 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 16:25:27 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/12 17:05:46 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ static int	is_valid_int(char *str)
 	while (*(str + i) && *(str + i) >= '0' && *(str + i) <= '9')
 	{
 		n = n * 10 + *(str + i) - '0';
+		i++;
 	}
 	return (!*(str + i) && n > INT_MIN && n < INT_MAX);
 }
@@ -96,10 +97,11 @@ static int	find_duplicate(t_args *args)
 
 int	fill_nums(int argc, char **argv, t_args *args)
 {
-	int (i) = argc - args->count;
-	while (i < args->count && is_valid_int(argv[i]))
+	int (i) = 0;
+	args->nums = malloc(sizeof(int) * (args->count + 1));
+	while (i < args->count && is_valid_int(argv[i + argc - args->count]))
 	{
-		args->num[i] = ft_atoi(argv[i]);
+		args->nums[i] = ft_atoi(argv[i + argc - args->count]);
 		i++;
 	}
 	if (i < args->count)

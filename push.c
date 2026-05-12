@@ -26,7 +26,6 @@ void	pa(t_stack **a, t_stack **b, t_stats *stats)
 		stats->pa_count++;
 		stats->total++;
 	}
-
 }
 
 void	pb(t_stack **a, t_stack **b, t_stats *stats)
@@ -41,7 +40,6 @@ void	pb(t_stack **a, t_stack **b, t_stats *stats)
 		*b = tmp;
 		write(1, "pb\n", 3);
 		stats->pb_count++;
-                stats->total++;
-
+		stats->total++;
 	}
 }
