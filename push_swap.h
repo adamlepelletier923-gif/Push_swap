@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/11 16:41:38 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/12 16:25:15 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stddef.h>
+# include <limits.h>
+# include <stdio.h>
 
 typedef struct s_stack
 {
@@ -36,7 +38,7 @@ typedef struct s_args
 {
 	int			*nums;
 	int			count;
-	t_strategy	*strategy;
+	t_strategy	strategy;
 	int			bench;
 }	t_args;
 
@@ -88,5 +90,11 @@ int		ft_atoi(const char *nptr);
 
 void	push_front(t_stack **s, int val);
 void	free_stack(t_stack **s);
+
+/* args_managment.c */
+
+int		fill_nums(int argc, char **argv, t_args *args);
+
+void	set_args_count(int argc, char **argv, t_args *args);
 
 #endif

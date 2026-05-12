@@ -129,13 +129,12 @@ void	pusha(t_stack** a, t_stack** b)
 // la fonction medium_sort est la fonction principale qui utilise toutes les fonctions précédentes pour trier la stack a en utilisant la stack b comme support
 void	medium_sort(t_stack** a, t_stack** b)
 {
-	int	chunk_count;
-	int	chunk_size;
-	int	start;
-	int	end;
-	int	i;
-	int	size;
-
+	int (chunk_count);
+	int (chunk_size);
+	int (start);
+	int (end);
+	int (i);
+	int (size);
 	size = stack_size(*a);
 	normalisation(*a);
 	calcul(size, &chunk_count, &chunk_size);
