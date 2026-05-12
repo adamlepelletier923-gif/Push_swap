@@ -6,13 +6,14 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 10:48:48 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/12 15:35:04 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include <string.h>
 # include <stdlib.h>
 # include <unistd.h>
 # include <stddef.h>
@@ -59,41 +60,41 @@ typedef struct s_stats
 
 /* simple_algo.c */
 
-void	sort_simple(t_stack **a, t_stack **b);
+void	sort_simple(t_stack **a, t_stack **b, t_stats *stats);
 
-void	sort_two(t_stack **a);
-void	sort_three(t_stack **a);
+void	sort_two(t_stack **a, t_stats *stats);
+void	sort_three(t_stack **a, t_stats *stats);
 
 /* medium_algo.c */
 
-void	sort_medium(t_stack **a, t_stack **b);
+void	sort_medium(t_stack **a, t_stack **b, t_stats *stats);
 
 /* complexe_algo.c */
 
-void	sort_complex(t_stack **a, t_stack **b);
+void	sort_complex(t_stack **a, t_stack **b, t_stats *stats);
 
 /* push.c */
 
-void	pa(t_stack **a, t_stack **b);
-void	pb(t_stack **a, t_stack **b);
+void	pa(t_stack **a, t_stack **b, t_stats *stats);
+void	pb(t_stack **a, t_stack **b, t_stats *stats);
 
 /* swap.c */
 
-void	sa(t_stack **a, int print);
-void	sb(t_stack **b, int print);
-void	ss(t_stack **a, t_stack **b);
+void	sa(t_stack **a, int print, t_stats *stats);
+void	sb(t_stack **b, int print, t_stats *stats);
+void	ss(t_stack **a, t_stack **b, t_stats *stats);
 
 /* rotations.c */
 
-void	ra(t_stack **a, int print);
-void	rb(t_stack **b, int print);
-void	rr(t_stack **a, t_stack **b);
+void	ra(t_stack **a, int print, t_stats *stats);
+void	rb(t_stack **b, int print, t_stats *stats);
+void	rr(t_stack **a, t_stack **b, t_stats *stats);
 
 /* rrotations.c */
 
-void	rra(t_stack **a, int print);
-void	rrb(t_stack **b, int print);
-void	rrr(t_stack **a, t_stack **b);
+void	rra(t_stack **a, int print, t_stats *stats);
+void	rrb(t_stack **b, int print, t_stats *stats);
+void	rrr(t_stack **a, t_stack **b, t_stats *stats);
 
 /* utils.c */
 

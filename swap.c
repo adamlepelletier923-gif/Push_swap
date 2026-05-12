@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:26:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 14:02:42 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/12 15:34:30 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,8 @@ void	sb(t_stack **b, int print, t_stats *stats)
 
 void	ss(t_stack **a, t_stack **b, t_stats *stats)
 {
-	sa(a, 0);
-	sb(b, 0);
+	sa(a, 0, stats);
+	sb(b, 0, stats);
 	write(1, "ss\n", 3);
 	stats->ss_count++;
         stats->total++;

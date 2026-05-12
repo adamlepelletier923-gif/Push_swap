@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:53:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 11:40:10 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/12 15:32:19 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	main(int argc, char **argv)
 		push_front(&a, ft_atoi(argv[i]));
 		i++;
 	}
-	medium_sort(&a, &b);
+	sort_medium(&a, &b, &stats);
 	i = 1;
 	while (a)
 	{
@@ -33,7 +33,8 @@ int	main(int argc, char **argv)
 		a = a->next;
 	}
 	return (0);
-}*/
+}
+*/
 double	disorder_metric(t_stack* a)
 {
 	int		mistakes;
@@ -76,7 +77,7 @@ void    init_stats(t_stats * stats)
         stats->ss_count = 0;
         stats->total = 0;
 }
-/*
+
 // détecte les flags (--bench, --medium, etc.)
 void    parse_flags(int argc, char** argv,
         int* bench, char** choice)
@@ -97,9 +98,9 @@ void    parse_flags(int argc, char** argv,
                 i++;
         }
 }
-*/
+
 // construit la stack a avec les arguments numériques
-/*void    build_stack(int argc, char** argv, t_stack** a)
+void    build_stack(int argc, char** argv, t_stack** a)
 {
         int     i;
 
@@ -110,7 +111,7 @@ void    parse_flags(int argc, char** argv,
                         push_front(a, ft_atoi(argv[i]));
                 i--;
         }
-}*/
+}
 // choisit l'algorithme à utiliser
 void    choose_algo(t_stack** a, t_stack** b,
         char* choice, double disorder,
@@ -119,20 +120,20 @@ void    choose_algo(t_stack** a, t_stack** b,
         if (strcmp(choice, "simple") == 0)
                 sort_simple(a, b, stats);
         else if (strcmp(choice, "medium") == 0)
-                medium_sort(a, b, stats);
+                sort_medium(a, b, stats);
         else if (strcmp(choice, "complex") == 0)
-                complex_sort(a, b, stats);
+                sort_complex(a, b, stats);
         else
         {
                 if (disorder < 0.2)
                         sort_simple(a, b, stats);
                 else if (disorder < 0.5)
-                        medium_sort(a, b, stats);
+                        sort_medium(a, b, stats);
                 else
-                        complex_sort(a, b, stats);
+                        sort_complex(a, b, stats);
         }
 }
-/*
+
 // affiche les statistiques du benchmark sur stderr
 void    print_bench(double disorder,
         char* choice, t_stats stats)
@@ -171,7 +172,7 @@ void    print_bench(double disorder,
                 stats.rra_count,
                 stats.rrb_count,
                 stats.rrr_count);
-}*/
+}
 // calcul le taux de désordre de la stack a
 int     main(int argc, char** argv)
 {
@@ -196,7 +197,7 @@ int     main(int argc, char** argv)
                 choose_algo(&a, &b, choice, disorder, &stats);
         if (bench)
                 print_bench(disorder, choice, stats);
-        free_stack(a);
-        free_stack(b);
+        free_stack(&a);
+        free_stack(&b);
         return (0);
 }

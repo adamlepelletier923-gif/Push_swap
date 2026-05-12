@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:27:39 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 11:31:49 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/12 15:33:48 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,8 @@ void	rrb(t_stack **b, int print, t_stats *stats)
 
 void	rrr(t_stack **a, t_stack **b, t_stats *stats)
 {
-	rra(a, 0);
-	rrb(b, 0);
+	rra(a, 0, stats);
+	rrb(b, 0, stats);
 	write(1, "rrr\n", 4);
 	stats->rrr_count++;
         stats->total++;
