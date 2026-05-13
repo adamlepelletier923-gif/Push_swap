@@ -6,63 +6,11 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:53:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 08:09:00 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/13 08:36:58 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
-
-/*
-int	main(int argc, char **argv)
-{
-	int (i) = 1;
-	t_stack *(a) = NULL;
-	t_stack *(b) = NULL;
-	if (argc == 1)
-		return (0);
-	while (i < argc)
-	{
-		push_front(&a, ft_atoi(argv[i]));
-		i++;
-	}
-	sort_medium(&a, &b, &stats);
-	i = 1;
-	while (a)
-	{
-		printf("%d,", a->value);
-		a = a->next;
-	}
-	return (0);
-}
-*/
-
-void disorder_metric(t_stack *a, t_args *args)
-{
-	int		mistakes;
-	int		total_pairs;
-	t_stack	*tmp;
-	t_stack	*compare;
-
-	mistakes = 0;
-	total_pairs = 0;
-	tmp = a;
-	while (tmp)
-	{
-		compare = tmp->next;
-		while (compare)
-		{
-			if (tmp->value > compare->value)
-				mistakes++;
-			total_pairs++;
-			compare = compare->next;
-		}
-		tmp = tmp->next;
-	}
-	if (total_pairs == 0)
-		return ;
-	args->disorder = mistakes / total_pairs;
-}
 
 // initialise tous les compteurs du benchmark à 0
 void	init_stats(t_stats *stats)
@@ -79,26 +27,6 @@ void	init_stats(t_stats *stats)
 	stats->sb_count = 0;
 	stats->ss_count = 0;
 	stats->total = 0;
-}
-
-// détecte les flags (--bench, --medium, etc.)
-void	parse_flags(int argc, char **argv, int *bench, char **choice)
-{
-	int	i;
-
-	i = 1;
-	while (i < argc)
-	{
-		if (strcmp(argv[i], "--bench") == 0)
-			*bench = 1;
-		if (strcmp(argv[i], "--medium") == 0)
-			*choice = "medium";
-		if (strcmp(argv[i], "--simple") == 0)
-			*choice = "simple";
-		if (strcmp(argv[i], "--complex") == 0)
-			*choice = "complex";
-		i++;
-	}
 }
 
 // construit la stack a avec les arguments numériques
@@ -149,22 +77,21 @@ void	print_bench(t_args *args, t_stats stats)
 	else
 		fprintf(stderr, "[bench] strategy: Adaptive\n");
 	fprintf(stderr, "[bench] total_ops: %d\n", stats.total);
-	fprintf(stderr,
-			"[bench] sa: %d sb: %d ss: %d "
-			"pa: %d pb: %d "
-			"ra: %d rb: %d rr: %d "
-			"rra: %d rrb: %d rrr: %d\n",
-			stats.sa_count,
-			stats.sb_count,
-			stats.ss_count,
-			stats.pa_count,
-			stats.pb_count,
-			stats.ra_count,
-			stats.rb_count,
-			stats.rr_count,
-			stats.rra_count,
-			stats.rrb_count,
-			stats.rrr_count);
+	fprintf(stderr, "[bench] sa: %d sb: %d ss: %d "
+		"pa: %d pb: %d "
+		"ra: %d rb: %d rr: %d "
+		"rra: %d rrb: %d rrr: %d\n",
+		stats.sa_count,
+		stats.sb_count,
+		stats.ss_count,
+		stats.pa_count,
+		stats.pb_count,
+		stats.ra_count,
+		stats.rb_count,
+		stats.rr_count,
+		stats.rra_count,
+		stats.rrb_count,
+		stats.rrr_count);
 }
 
 // calcul le taux de désordre de la stack a

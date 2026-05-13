@@ -6,11 +6,38 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 08:51:05 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 07:09:39 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/13 08:36:41 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	disorder_metric(t_stack *a, t_args *args)
+{
+	int		mistakes;
+	int		total_pairs;
+	t_stack	*tmp;
+	t_stack	*compare;
+
+	mistakes = 0;
+	total_pairs = 0;
+	tmp = a;
+	while (tmp)
+	{
+		compare = tmp->next;
+		while (compare)
+		{
+			if (tmp->value > compare->value)
+				mistakes++;
+			total_pairs++;
+			compare = compare->next;
+		}
+		tmp = tmp->next;
+	}
+	if (total_pairs == 0)
+		return ;
+	args->disorder = mistakes / total_pairs;
+}
 
 static int	ft_strcmp(const char *s1, const char *s2)
 {

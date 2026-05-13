@@ -6,14 +6,14 @@
 /*   By: ajlidi <ajlidi@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 07:43:41 by ajlidi            #+#    #+#             */
-/*   Updated: 2026/05/13 07:48:39 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/13 08:40:25 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 // attribue les index tries
-void	normalisation(t_stack *a)
+static void	normalisation(t_stack *a)
 {
 	t_stack	*tmp;
 	t_stack	*compare;

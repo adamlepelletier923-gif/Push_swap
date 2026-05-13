@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 08:02:22 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/13 08:51:31 by vgaury           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ typedef struct s_args
 	int				count;
 	t_strategy		strategy;
 	int				bench;
-	double				disorder;
+	double			disorder;
 }					t_args;
 
 typedef struct s_stats
@@ -120,39 +120,32 @@ int					ft_atoi(const char *nptr);
 void				push_front(t_stack **s, int val);
 void				free_stack(t_stack **s);
 
-/* args_managment.c */
+/* fill_nums.c */
 
 int					fill_nums(int argc, char **argv, t_args *args);
 
+/* args_managment.c */
+
+void				disorder_metric(t_stack *a, t_args *args);
 void				set_args_count(int argc, char **argv, t_args *args);
-// verifie si un index est dans un chunk
+
+/* medium_utils.c */
+
 int					inside(int index, int start, int end);
-
-// trouve le plus grand index dans b
 int					biggest_index(t_stack *b);
-
-// trouve la position d'un index
 int					position_in_stack(t_stack *a, int index);
 
-// calcule le nombre de chunks
 void				calcul(int size, int *chunk_count, int *chunk_size);
 
-// choisit entre ra et rra
-void				choice(t_choice move, t_stack **a, t_stats *stats);
+/* medium_rotate.c */
 
-// met un index en haut de la stack
+void				choice(t_choice move, t_stack **a, t_stats *stats);
 void				on_top(int size, t_stack **a, int index, t_stats *stats);
 
-// pousse les chunks dans b
+/* medium_push.c */
+
+void				pusha(t_stack **a, t_stack **b, t_stats *stats);
 void				pushb(t_stack **a, t_stack **b, t_chunk chunk,
 						t_stats *stats);
 
-// remet les elements dans a
-void				pusha(t_stack **a, t_stack **b, t_stats *stats);
-
-// attribue les index tries
-void				normalisation(t_stack *a);
-
-// algo principal medium
-void				sort_medium(t_stack **a, t_stack **b, t_stats *stats);
 #endif
