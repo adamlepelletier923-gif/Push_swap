@@ -1,4 +1,4 @@
-*This activity has been created as part of the 42 curriculum by vgaury, l'autre.*
+*This activity has been created as part of the 42 curriculum by vgaury, ajlidi.*
 
 # push_swap
 
