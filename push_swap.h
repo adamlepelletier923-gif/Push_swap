@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 07:21:02 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/13 08:02:22 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ typedef struct s_args
 	int				count;
 	t_strategy		strategy;
 	int				bench;
+	double				disorder;
 }					t_args;
 
 typedef struct s_stats

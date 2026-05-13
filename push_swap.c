@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:53:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 16:45:12 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/13 08:09:00 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	main(int argc, char **argv)
 }
 */
 
-double	disorder_metric(t_stack *a)
+void disorder_metric(t_stack *a, t_args *args)
 {
 	int		mistakes;
 	int		total_pairs;
@@ -60,8 +60,8 @@ double	disorder_metric(t_stack *a)
 		tmp = tmp->next;
 	}
 	if (total_pairs == 0)
-		return (0);
-	return ((double)mistakes / total_pairs);
+		return ;
+	args->disorder = mistakes / total_pairs;
 }
 
 // initialise tous les compteurs du benchmark à 0
@@ -116,7 +116,7 @@ void	build_stack(int argc, char **argv, t_stack **a)
 }
 
 // choisit l'algorithme à utiliser
-void	choose_algo(t_stack **a, t_stack **b, t_args *args, double disorder,
+void	choose_algo(t_stack **a, t_stack **b, t_args *args,
 		t_stats *stats)
 {
 	if (args->strategy == SIMPLE)
@@ -127,9 +127,9 @@ void	choose_algo(t_stack **a, t_stack **b, t_args *args, double disorder,
 		sort_complex(a, b, stats);
 	else
 	{
-		if (disorder < 0.2)
+		if (args->disorder < 0.2)
 			sort_simple(a, b, stats);
-		else if (disorder < 0.5)
+		else if (args->disorder < 0.5)
 			sort_medium(a, b, stats);
 		else
 			sort_complex(a, b, stats);
@@ -137,9 +137,9 @@ void	choose_algo(t_stack **a, t_stack **b, t_args *args, double disorder,
 }
 
 // affiche les statistiques du benchmark sur stderr
-void	print_bench(double disorder, t_args *args, t_stats stats)
+void	print_bench(t_args *args, t_stats stats)
 {
-	fprintf(stderr, "[bench] disorder: %.2f%%\n", disorder * 100);
+	fprintf(stderr, "[bench] disorder: %.2f%%\n", args->disorder * 100);
 	if (args->strategy == SIMPLE)
 		fprintf(stderr, "[bench] strategy: Simple / O(n²)\n");
 	else if (args->strategy == MEDIUM)
@@ -173,7 +173,6 @@ int	main(int argc, char **argv)
 	t_stack	*a;
 	t_stack	*b;
 	t_stats	stats;
-	double	disorder;
 
 	t_args *(args) = malloc(sizeof(t_args));
 	a = NULL;
@@ -185,11 +184,11 @@ int	main(int argc, char **argv)
 	if (fill_nums(argc, argv, args))
 		return (1);
 	build_stack(argc, argv, &a);
-	disorder = disorder_metric(a);
+	disorder_metric(a, args);
 	if (!is_sorted(a))
-		choose_algo(&a, &b, args, disorder, &stats);
+		choose_algo(&a, &b, args, &stats);
 	if (args->bench)
-		print_bench(disorder, args, stats);
+		print_bench(args, stats);
 	free_stack(&a);
 	free_stack(&b);
 	return (0);

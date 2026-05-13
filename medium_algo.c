@@ -1,12 +1,12 @@
-﻿/* ************************************************************************** */
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   medium_algo.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ajlidi <ajlidi@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/13 07:24:32 by ajlidi            #+#    #+#             */
-/*   Updated: 2026/05/13 07:24:37 by ajlidi           ###   ########.fr       */
+/*   Created: 2026/05/13 07:43:41 by ajlidi            #+#    #+#             */
+/*   Updated: 2026/05/13 07:48:39 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,11 @@ void	sort_medium(t_stack **a, t_stack **b, t_stats *stats)
 	int		chunk_count;
 	int		chunk_size;
 	int		start;
-	int		end;
-	int		i;
-	int		size;
-	t_chunk	chunk;
 
-	size = stack_size(*a);
+	int (end);
+	int (i);
+	t_chunk (chunk);
+	int (size) = stack_size(*a);
 	normalisation(*a);
 	calcul(size, &chunk_count, &chunk_size);
 	start = 0;
