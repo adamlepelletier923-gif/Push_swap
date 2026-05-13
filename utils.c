@@ -29,18 +29,18 @@ int	is_sorted(t_stack *a)
 	return (a->next == NULL);
 }
 
-void	push_front(t_stack **s, int val)
+int	push_front(t_stack **s, int val)
 {
 	t_stack	*node;
 
 	node = malloc(sizeof(t_stack));
-	if (node)
-	{
-		node->value = val;
-		node->index = 0;
-		node->next = *s;
-		*s = node;
-	}
+	if (!node)
+		return (1);
+	node->value = val;
+	node->index = 0;
+	node->next = *s;
+	*s = node;
+	return (0);
 }
 
 void	free_stack(t_stack **s)

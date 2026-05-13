@@ -97,7 +97,7 @@ It counts every pair `(i, j)` where `i < j` but `a[i] > a[j]`, then divides by t
 
 ### Simple — O(n²)
 
-Bubble sort adaptation. At each step, the minimum of stack `a` is found, rotated to the top via the shortest path (`ra` or `rra`), then pushed to `b`. Once `a` is only 1 element left, everything is pushed back to `a`. Stack `b` fills up in descending order, so pushing back to `a` yields ascending order.
+Selection sort adaptation. At each step, the minimum of stack `a` is found, rotated to the top via the shortest path (`ra` or `rra`), then pushed to `b`. Once `a` is only 1 element left, everything is pushed back to `a`. Stack `b` fills up in descending order, so pushing back to `a` yields ascending order.
 
 Chosen for: small inputs (≤ 5 elements) and as the baseline algorithm.
 
@@ -170,5 +170,5 @@ All generated content was reviewed, tested, and fully understood by both learner
 
 | Login | Contributions |
 |---|---|
-| `vgaury` | Simple algorithm (O(n2)), Complex algorithm (O(n log n))  |
-| `l'autre` | |
+| `vgaury` | Simple algorithm (O(n2)), Complex algorithm (O(n log n)), Gestion des arguments, Flags, Operations de base |
+| `ajlidi` | Medium algoritm (O(n√n), Benchmark, Flags, Disorder |

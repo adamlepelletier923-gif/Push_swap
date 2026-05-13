@@ -2,7 +2,7 @@ NAME = push_swap
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRCS = 
+SRCS = $(wildcard *.c)
 
 OBJS = $(SRCS:.c=.o)
 

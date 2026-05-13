@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:37:41 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 08:51:31 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/13 10:44:28 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ typedef struct s_args
 
 typedef struct s_stats
 {
+	int				bench;
 	int				ra_count;
 	int				rb_count;
 	int				rra_count;
@@ -86,7 +87,7 @@ void				sort_medium(t_stack **a, t_stack **b, t_stats *stats);
 
 /* complexe_algo.c */
 
-void				sort_complex(t_stack **a, t_stack **b, t_stats *stats);
+int					sort_complex(t_stack **a, t_stack **b, t_stats *stats);
 
 /* push.c */
 
@@ -116,8 +117,8 @@ void				rrr(t_stack **a, t_stack **b, t_stats *stats);
 int					stack_size(t_stack *s);
 int					is_sorted(t_stack *a);
 int					ft_atoi(const char *nptr);
+int					push_front(t_stack **s, int val);
 
-void				push_front(t_stack **s, int val);
 void				free_stack(t_stack **s);
 
 /* fill_nums.c */
@@ -127,6 +128,7 @@ int					fill_nums(int argc, char **argv, t_args *args);
 /* args_managment.c */
 
 void				disorder_metric(t_stack *a, t_args *args);
+void				init_args(t_args *args);
 void				set_args_count(int argc, char **argv, t_args *args);
 
 /* medium_utils.c */

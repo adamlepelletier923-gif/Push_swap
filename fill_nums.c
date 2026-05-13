@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 06:24:12 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 07:09:42 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/13 10:48:47 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	is_valid_int(char *str)
 		n = n * 10 + *(str + i) - '0';
 		i++;
 	}
-	return (!*(str + i) && n > INT_MIN && n < INT_MAX);
+	return (!*(str + i) && n >= INT_MIN && n <= INT_MAX);
 }
 
 static int	is_in(int *l, int n, int index)
@@ -42,7 +42,7 @@ static int	find_duplicate(t_args *args)
 	int (i);
 	n = malloc(sizeof(int) * (args->count));
 	if (!n)
-		return (-1);
+		return (1);
 	i = 0;
 	while (i < args->count && !is_in(n, args->nums[i], i))
 	{
@@ -57,7 +57,11 @@ static int	find_duplicate(t_args *args)
 int	fill_nums(int argc, char **argv, t_args *args)
 {
 	int (i) = 0;
+	if (args->count == 0)
+		return (42);
 	args->nums = malloc(sizeof(int) * (args->count + 1));
+	if (!(args->nums))
+		return (6784);
 	while (i < args->count && is_valid_int(argv[i + argc - args->count]))
 	{
 		args->nums[i] = ft_atoi(argv[i + argc - args->count]);

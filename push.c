@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:27:16 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/12 11:14:52 by ajlidi           ###   ########.fr       */
+/*   Updated: 2026/05/13 10:14:36 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	pa(t_stack **a, t_stack **b, t_stats *stats)
 		*b = (*b)->next;
 		tmp->next = *a;
 		*a = tmp;
-		write(1, "pa\n", 3);
+		(void)(!stats->bench && write(1, "pa\n", 3));
 		stats->pa_count++;
 		stats->total++;
 	}
@@ -38,7 +38,7 @@ void	pb(t_stack **a, t_stack **b, t_stats *stats)
 		*a = (*a)->next;
 		tmp->next = *b;
 		*b = tmp;
-		write(1, "pb\n", 3);
+		(void)(!stats->bench && write(1, "pb\n", 3));
 		stats->pb_count++;
 		stats->total++;
 	}

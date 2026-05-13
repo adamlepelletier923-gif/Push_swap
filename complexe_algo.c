@@ -34,13 +34,13 @@ static void	arr_sort(int *arr, int size)
 	}
 }
 
-static void	normalize(t_stack **a, int size)
+static int	normalize(t_stack **a, int size)
 {
 	t_stack *(tmp) = *a;
 	int (i) = 0;
 	int *(arr) = malloc(sizeof(int) * size);
 	if (!arr)
-		return ;
+		return (1);
 	tmp = *a;
 	while (tmp)
 	{
@@ -57,7 +57,7 @@ static void	normalize(t_stack **a, int size)
 		tmp->index = i;
 		tmp = tmp->next;
 	}
-	free(arr);
+	return (free(arr), 0);
 }
 
 static int	get_max_bits(int size)
@@ -68,31 +68,31 @@ static int	get_max_bits(int size)
 	return (bits);
 }
 
-void	sort_complex(t_stack **a, t_stack **b, t_stats *stats)
+int	sort_complex(t_stack **a, t_stack **b, t_stats *stats)
 {
-	int (max_bits);
 	int (i);
 	int (size) = stack_size(*a);
 	int (bit) = 0;
 	if (size <= 1 || is_sorted(*a))
-		return ;
+		return (0);
 	if (size == 2)
-		return (sort_two(a, stats));
+		return (sort_two(a, stats), 0);
 	if (size == 3)
-		return (sort_three(a, stats));
-	max_bits = (normalize(a, size), get_max_bits(size));
+		return (sort_three(a, stats), 1);
+	int (max_bits) = (!normalize(a, size)) * get_max_bits(size);
+	if (!max_bits)
+		return (1);
 	while (bit < max_bits)
 	{
 		i = 0;
 		while (i++ < size)
 		{
-			if (((*a)->index >> bit) & 1)
-				ra(a, 1, stats);
-			else
-				pb(a, b, stats);
+			(void)((((((*a)->index >> bit) & 1) && (ra(a, 1, stats), 1)))
+				|| (pb(a, b, stats), 0));
 		}
 		while (*b)
 			pa(a, b, stats);
 		bit++;
 	}
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 08:51:05 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 08:36:41 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/13 10:43:49 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,16 @@ void	disorder_metric(t_stack *a, t_args *args)
 	}
 	if (total_pairs == 0)
 		return ;
-	args->disorder = mistakes / total_pairs;
+	args->disorder = (double)mistakes / total_pairs;
+}
+
+void	init_args(t_args *args)
+{
+	args->nums = NULL;
+	args->count = 0;
+	args->strategy = ADAPTIVE;
+	args->bench = 0;
+	args->disorder = 0.0;
 }
 
 static int	ft_strcmp(const char *s1, const char *s2)
