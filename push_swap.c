@@ -6,7 +6,7 @@
 /*   By: vgaury <vgaury@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 06:53:46 by vgaury            #+#    #+#             */
-/*   Updated: 2026/05/13 08:36:58 by vgaury           ###   ########.fr       */
+/*   Updated: 2026/05/13 08:59:56 by ajlidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,17 @@ void	print_bench(t_args *args, t_stats stats)
 	else if (args->strategy == COMPLEX)
 		fprintf(stderr, "[bench] strategy: Complex / O(n log n)\n");
 	else
-		fprintf(stderr, "[bench] strategy: Adaptive\n");
+	{
+		if (args->disorder < 0.2)
+			fprintf(stderr,
+					"[bench] strategy: Adaptive / O(n2)\n");
+		else if (args->disorder < 0.5)
+			fprintf(stderr,
+					"[bench] strategy: Adaptive / O(nsqrt(n))\n");
+		else
+			fprintf(stderr,
+					"[bench] strategy: Adaptive / O(n log n)\n");
+	}
 	fprintf(stderr, "[bench] total_ops: %d\n", stats.total);
 	fprintf(stderr, "[bench] sa: %d sb: %d ss: %d "
 		"pa: %d pb: %d "
