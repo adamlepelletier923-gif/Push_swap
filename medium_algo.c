@@ -91,8 +91,7 @@ void	on_top(int size, t_stack **a, int index, t_stats *stats)
 		return ;
 	choice(pos, size, a, index, stats);
 }
-//	la fonction pushb pousse les éléments de la stack a vers la stack b en fonction de leur index,
-		en utilisant des chunks pour déterminer quels éléments pousser
+//	la fonction pushb pousse les éléments de la stack a vers la stack b en fonction de leur index, en utilisant des chunks pour déterminer quels éléments pousser
 void	pushb(t_stack **a, t_stack **b, int start, int end, t_stats *stats)
 {
 	int	count;
@@ -113,8 +112,7 @@ void	pushb(t_stack **a, t_stack **b, int start, int end, t_stats *stats)
 			ra(a, 1, stats);
 	}
 }
-// la fonction pusha pousse les éléments de la stack b vers la stack a en amenant d'abord le plus grand élément de b en haut de b,
-	puis en le poussant vers a
+// la fonction pusha pousse les éléments de la stack b vers la stack a en amenant d'abord le plus grand élément de b en haut de b, puis en le poussant vers a
 void	pusha(t_stack **a, t_stack **b, t_stats *stats)
 {
 	int	max;
